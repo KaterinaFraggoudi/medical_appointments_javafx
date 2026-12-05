@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" prefHeight="760.0" prefWidth="1040.0"
+            style="-fx-background-color: #ffffff;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.project1.Page3Controller">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0"
+              style="-fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets bottom="12.0" left="24.0" right="24.0" top="14.0"/>
+            </padding>
+
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label fx:id="headerTitleLabel" text="Πύλη Ιατρού — Διαχείριση Προγράμματος και Συνταγών"
+                       style="-fx-text-fill: #0f172a;">
+                    <font>
+                        <Font name="System Bold" size="22.0"/>
+                    </font>
+                </Label>
+                <Label fx:id="doctorSummaryLabel" text="Κατάσταση: Απαιτείται έλεγχος σύνδεσης ιατρού"
+                       style="-fx-text-fill: #0284c7; -fx-font-weight: bold;"/>
+            </VBox>
+
+            <Button fx:id="backButton" text="← Αρχική" onAction="#onBackToPage1"
+                    style="-fx-background-color: #ffffff; -fx-text-fill: #0284c7; -fx-border-color: #0284c7; -fx-border-width: 1.5; -fx-font-weight: bold; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 8 14 8 14; -fx-cursor: hand;"/>
+            <Button fx:id="largeFontButton" text="A+ Μεγάλα Γράμματα" onAction="#onToggleLargeFont"
+                    style="-fx-background-color: #031545; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 16 8 16; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="16.0" left="24.0" right="24.0" top="12.0"/>
+            </padding>
+
+            <!-- Έλεγχος Σύνδεσης & Στοιχεία Ιατρού -->
+            <VBox fx:id="authBox" spacing="8.0"
+                  style="-fx-background-color: #f8fafc; -fx-border-color: #0284c7; -fx-border-width: 1.4; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12;">
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label fx:id="doctorInfoTitleLabel" text="Έλεγχος Σύνδεσης και Στοιχεία Ιατρού"
+                           style="-fx-text-fill: #0f172a; -fx-font-weight: bold;">
+                        <font>
+                            <Font name="System Bold" size="15.0"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="authHintLabel" text="(Κωδικός δοκιμής: DOC123)"
+                           style="-fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                </HBox>
+
+                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="docNameLabel" text="Ονοματεπώνυμο Ιατρού *" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="doctorNameField" promptText="π.χ. Δρ. Ελένη Κωνσταντίνου"
+                                   style="-fx-background-color: #ffffff; -fx-border-color: #94a3b8; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6;"/>
+                    </VBox>
+
+                    <VBox spacing="4.0" prefWidth="185.0">
+                        <Label fx:id="docSpecialtyLabel" text="Ειδικότητα *" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="specialtyComboBox" maxWidth="Infinity" prefHeight="32.0"/>
+                    </VBox>
+
+                    <VBox spacing="4.0" prefWidth="150.0">
+                        <Label fx:id="docPhoneLabel" text="Τηλέφωνο Ιατρείου" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="doctorPhoneField" promptText="π.χ. 2106543210"
+                                   style="-fx-background-color: #ffffff; -fx-border-color: #94a3b8; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6;"/>
+                    </VBox>
+
+                    <VBox spacing="4.0" prefWidth="145.0">
+                        <Label fx:id="docPasswordLabel" text="Κωδικός Ιατρού *" style="-fx-font-weight: bold;"/>
+                        <PasswordField fx:id="doctorPasswordField" promptText="DOC123"
+                                       style="-fx-background-color: #ffffff; -fx-border-color: #94a3b8; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6;"/>
+                    </VBox>
+
+                    <VBox spacing="4.0" alignment="BOTTOM_RIGHT">
+                        <Label text=" " style="-fx-font-size: 9px;"/>
+                        <Button fx:id="saveDoctorButton" text="Σύνδεση και Αποθήκευση" onAction="#onSaveDoctorProfile"
+                                prefHeight="32.0"
+                                style="-fx-background-color: #0284c7; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 5 14 5 14; -fx-cursor: hand;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Κύριο Ταμπλό Ιατρού -->
+            <VBox fx:id="workspaceBox" disable="true" spacing="12.0" VBox.vgrow="ALWAYS">
+
+                <!-- Ειδοποίηση Κενών / Λίστα Αναμονής -->
+                <VBox fx:id="vacancyAlertBox" visible="false" managed="false" spacing="6.0"
+                      style="-fx-background-color: #fef3c7; -fx-border-color: #d97706; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 14 10 14;">
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label fx:id="vacancyTitleLabel" text="⚠ Κενό Slot από Ακύρωση!"
+                                   style="-fx-text-fill: #92400e; -fx-font-weight: bold;">
+                                <font>
+                                    <Font name="System Bold" size="15.0"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="vacancyDetailsLabel" text="" wrapText="true"
+                                   style="-fx-text-fill: #78350f;"/>
+                        </VBox>
+                        <Button fx:id="notifyWaitlistButton" text="Ειδοποίηση Λίστας Αναμονής" onAction="#onNotifyWaitlist"
+                                style="-fx-background-color: #031545; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 7 12 7 12; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Αριστερά: Πρόγραμμα Slots | Δεξιά: Ασθενής, Συνταγή & Ιστορικό -->
+                <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-width: 1.2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 14;">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label fx:id="calendarTitleLabel" text="Ημερήσιο Πρόγραμμα (Slots)"
+                                   style="-fx-text-fill: #0f172a; -fx-font-weight: bold;">
+                                <font>
+                                    <Font name="System Bold" size="16.0"/>
+                                </font>
+                            </Label>
+
+                            <HBox HBox.hgrow="ALWAYS"/>
+
+                            <Button fx:id="dailyViewButton" text="Ημερήσια Προβολή" onAction="#onDailyView"
+                                    style="-fx-background-color: #0284c7; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 5 10 5 10; -fx-cursor: hand;"/>
+                            <Button fx:id="weeklyViewButton" text="Εβδομαδιαία Προβολή" onAction="#onWeeklyView"
+                                    style="-fx-background-color: #e0f2fe; -fx-text-fill: #0369a1; -fx-border-color: #0284c7; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 5 10 5 10; -fx-cursor: hand;"/>
+                        </HBox>
+
+                        <HBox spacing="8.0" alignment="CENTER_LEFT">
+                            <DatePicker fx:id="slotDatePicker" prefWidth="140.0"/>
+                            <ComboBox fx:id="slotTimeComboBox" prefWidth="90.0"/>
+                            <TextField fx:id="slotPatientField" promptText="Ονοματεπώνυμο Ασθενούς (ή κενό για ελεύθερο slot)"
+                                       HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="8.0" alignment="CENTER_LEFT">
+                            <TextField fx:id="slotAmkaField" promptText="ΑΜΚΑ Ασθενούς (11 ψηφία)" prefWidth="195.0"/>
+                            <TextField fx:id="slotPhoneField" promptText="Τηλέφωνο Ασθενούς" HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="addSlotButton" text="+ Προσθήκη Ραντεβού / Slot" onAction="#onAddSlot"
+                                    style="-fx-background-color: #0284c7; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 6 12 6 12; -fx-cursor: hand;"/>
+                        </HBox>
+
+                        <ListView fx:id="scheduleListView" onMouseClicked="#onScheduleSelectionChanged"
+                                  VBox.vgrow="ALWAYS"/>
+
+                        <HBox spacing="10.0" alignment="CENTER_LEFT">
+                            <Button fx:id="modifySlotButton" text="Τροποποίηση Ώρας/Μέρας" onAction="#onModifySlot"
+                                    style="-fx-background-color: #e0f2fe; -fx-text-fill: #0369a1; -fx-border-color: #0284c7; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 6 12 6 12; -fx-cursor: hand;"/>
+                            <Button fx:id="cancelSlotButton" text="Ακύρωση Ραντεβού / Απουσία" onAction="#onCancelSlot"
+                                    style="-fx-background-color: #fee2e2; -fx-text-fill: #b91c1c; -fx-border-color: #dc2626; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 6 12 6 12; -fx-cursor: hand;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Δεξιά στήλη: Καρτέλα Ασθενούς, Συνταγή/Διάγνωση & Ιστορικό -->
+                    <VBox spacing="8.0" prefWidth="390.0"
+                          style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-width: 1.2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12;">
+
+                        <Label fx:id="patientDetailsTitleLabel" text="Στοιχεία Ασθενούς, Συνταγή και Ιστορικό"
+                               style="-fx-text-fill: #0f172a; -fx-font-weight: bold;">
+                            <font>
+                                <Font name="System Bold" size="15.0"/>
+                            </font>
+                        </Label>
+
+                        <Label fx:id="patientInfoLabel" text="Επιλέξτε ένα ραντεβού από τη λίστα."
+                               wrapText="true"
+                               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8; -fx-text-fill: #0f172a;"/>
+
+                        <Label fx:id="diagnosisLabel" text="Διάγνωση / Κλινική Σημείωση:"
+                               style="-fx-text-fill: #0f172a; -fx-font-weight: bold;"/>
+                        <TextField fx:id="diagnosisField" promptText="π.χ. Σταθερή αρτηριακή πίεση / Ετήσιος έλεγχος"
+                                   style="-fx-background-color: #ffffff; -fx-border-color: #94a3b8; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6;"/>
+
+                        <Label fx:id="prescriptionLabel" text="Συνταγή και Οδηγίες Αγωγής:"
+                               style="-fx-text-fill: #0f172a; -fx-font-weight: bold;"/>
+                        <TextArea fx:id="prescriptionArea" prefRowCount="2" wrapText="true"
+                                  promptText="π.χ. Αμλοδιπίνη 5mg — 1 χάπι κάθε πρωί, επανέλεγχος σε 3 μήνες"
+                                  style="-fx-background-color: #ffffff; -fx-border-color: #94a3b8; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+
+                        <HBox spacing="8.0" alignment="CENTER_RIGHT">
+                            <Button fx:id="printPrescriptionButton" text="Εκτύπωση Συνταγής" onAction="#onPrintPrescription"
+                                    style="-fx-background-color: #ffffff; -fx-text-fill: #0284c7; -fx-border-color: #0284c7; -fx-border-width: 1.5; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-weight: bold; -fx-padding: 6 10 6 10; -fx-cursor: hand;"/>
+                            <Button fx:id="completeVisitButton" mnemonicParsing="false" onAction="#onSaveAndCompleteVisit"
+                                    style="-fx-background-color: #0284c7; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6;"
+                                    text="Αποθήκευση και Ολοκλήρωση Επίσκεψης"/>
+                            </HBox>
+
+                        <Label fx:id="historyLabelTitle" text="Ιστορικό Επισκέψεων και Συνταγών:"
+                               style="-fx-text-fill: #0369a1; -fx-font-weight: bold;"/>
+
+                        <ListView fx:id="patientHistoryListView" prefHeight="110.0" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <Label fx:id="statusLabel" text="" wrapText="true"
+                   style="-fx-text-fill: #0284c7; -fx-font-weight: bold;"/>
+        </VBox>
+    </center>
+</BorderPane>
